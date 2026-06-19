@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelVault — Owner Panel</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>" />
+</head>
+<body>
+
+  <!-- Ambient Background -->
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+
+  <!-- ══════════════════════════════════
+       LOGIN SCREEN
+       ══════════════════════════════════ -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card glass">
+      <div class="login-logo">⚙️</div>
+      <h1 class="login-title gradient-text">Owner Panel</h1>
+      <p class="login-sub">Sign in to manage your PixelVault images and links</p>
+
+      <div class="login-error" id="loginError">❌ Incorrect password. Please try again.</div>
+
+      <form id="loginForm" autocomplete="off">
+        <div class="form-group">
+          <label class="form-label" for="passwordInput">Admin Password</label>
+          <input
+            type="password"
+            id="passwordInput"
+            class="form-input"
+            placeholder="Enter your password"
+            autofocus
+            required
+          />
+        </div>
+        <button type="submit" class="btn-primary" id="loginBtn">
+          🔓 Sign In
+        </button>
+      </form>
+
+      <p style="text-align:center; margin-top:20px; font-size:0.8rem; color:var(--text-muted)">
+        <a href="index.html" style="color:var(--accent-light); text-decoration:none;">← Back to Gallery</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       OWNER DASHBOARD
+       ══════════════════════════════════ -->
+  <div class="owner-page" id="ownerPage">
+
+    <!-- Owner Navbar -->
+    <nav class="owner-nav">
+      <div class="owner-nav-brand">
+        <span>🖼️</span>
+        <span id="ownerSiteName">PixelVault</span>
+        <span>OWNER</span>
+      </div>
+      <div class="owner-nav-actions">
+        <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle Theme">☀️</button>
+        <a href="index.html" target="_blank" class="btn-secondary" style="text-decoration:none; font-size:0.8rem; padding:8px 14px;">
+          👁 Preview Site
+        </a>
+        <button class="btn-secondary" id="exportBtn" style="font-size:0.8rem; padding:8px 14px;">
+          📥 Export JSON
+        </button>
+        <button class="btn-danger" id="logoutBtn" style="font-size:0.8rem;">
+          🔒 Logout
+        </button>
+      </div>
+    </nav>
+
+    <div class="owner-container">
+
+      <!-- Stats Row -->
+      <div class="stats-row" id="statsRow">
+        <div class="stat-card">
+          <div class="stat-card-label">Total Images</div>
+          <div class="stat-card-value" id="sTotalImages">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">AI Images</div>
+          <div class="stat-card-value" id="sAIImages">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Anime Images</div>
+          <div class="stat-card-value" id="sAnimeImages">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Categories</div>
+          <div class="stat-card-value" id="sCatCount">0</div>
+        </div>
+      </div>
+
+      <!-- ── ANALYTICS DASHBOARD ────────────────────────────── -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="panel-title-icon">📊</div>
+            Visitor Analytics
+          </div>
+          <button id="resetAnalyticsBtn" class="btn-secondary" style="font-size:0.75rem; padding:6px 10px;">Reset Data</button>
+        </div>
+        <div class="panel-body">
+          <div class="stats-row" style="margin-bottom: 24px; padding:0; background:none; border:none; box-shadow:none;">
+            <div class="stat-card" style="background:var(--bg-glass);">
+              <div class="stat-card-label">Total Visits</div>
+              <div class="stat-card-value" id="aTotal">0</div>
+            </div>
+            <div class="stat-card" style="background:var(--bg-glass);">
+              <div class="stat-card-label">Visits Today</div>
+              <div class="stat-card-value" id="aToday">0</div>
+            </div>
+            <div class="stat-card" style="background:var(--bg-glass);">
+              <div class="stat-card-label">Total Downloads</div>
+              <div class="stat-card-value" id="aDownloads">0</div>
+            </div>
+            <div class="stat-card" style="background:var(--bg-glass);">
+              <div class="stat-card-label">Total Favorites</div>
+              <div class="stat-card-value" id="aFavorites">0</div>
+            </div>
+            <div class="stat-card" style="background:var(--bg-glass);">
+              <div class="stat-card-label">Total Shares</div>
+              <div class="stat-card-value" id="aShares">0</div>
+            </div>
+          </div>
+          
+          <h4 style="margin-bottom:12px; color:var(--text-primary); font-weight:600; font-size:0.95rem;">Visits by Device</h4>
+          <div class="analytics-devices" id="deviceBars">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ADD NEW IMAGE ─────────────────────────────────── -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="panel-title-icon">➕</div>
+            <span id="addFormPanelTitle">Add New Image</span>
+          </div>
+          <div id="editingBadge" style="display:none; font-size:0.8rem; color:var(--accent-light); background:var(--accent-glow); padding:4px 12px; border-radius:6px;">✏️ Editing Mode</div>
+        </div>
+        <div class="panel-body">
+          <form id="addImageForm">
+            <div class="add-form-grid">
+
+              <!-- Image Source — Browse Mode -->
+              <div class="form-group full-width">
+                <label class="form-label">Image File</label>
+
+                <!-- Hidden native file input -->
+                <input
+                  type="file"
+                  id="imgFilePicker"
+                  accept="image/*"
+                  style="display:none;"
+                />
+
+                <!-- Browse button row -->
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                  <button
+                    type="button"
+                    id="browseBtn"
+                    class="btn-primary"
+                    style="width:auto; padding:11px 24px; gap:8px; white-space:nowrap;"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                    </svg>
+                    Browse File…
+                  </button>
+                  <div id="fileNameDisplay" style="
+                    flex:1; min-width:180px;
+                    padding:11px 14px;
+                    background:var(--bg-glass);
+                    border:1px solid var(--border);
+                    border-radius:var(--radius-sm);
+                    font-size:0.875rem;
+                    color:var(--text-muted);
+                    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+                  ">No file chosen</div>
+                  <button
+                    type="button"
+                    id="clearFileBtn"
+                    class="btn-secondary"
+                    style="padding:10px 14px; white-space:nowrap; display:none;"
+                    title="Clear selected file"
+                  >✕ Clear</button>
+                </div>
+
+                <!-- Divider -->
+                <div style="display:flex; align-items:center; gap:12px; margin:14px 0 10px;">
+                  <div style="flex:1; height:1px; background:var(--border);"></div>
+                  <span style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em;">or use external URL</span>
+                  <div style="flex:1; height:1px; background:var(--border);"></div>
+                </div>
+
+                <input
+                  type="text"
+                  id="imgUrl"
+                  class="form-input"
+                  placeholder="https://imgur.com/your-image.jpg"
+                />
+                <p style="font-size:0.78rem; color:var(--text-muted); margin-top:6px;">
+                  💡 <strong>Browse File</strong> embeds the image directly (recommended). Or paste an <strong>Imgur / external URL</strong> above. Browsed file takes priority.
+                </p>
+              </div>
+
+              <!-- Live Preview -->
+              <div class="form-group full-width">
+                <label class="form-label">Image Preview</label>
+                <div class="image-preview-box" id="imagePreviewBox">
+                  <div class="preview-placeholder" id="previewPlaceholder">
+                    <div class="preview-icon">📂</div>
+                    <span>Click <strong>Browse File…</strong> to choose an image</span>
+                  </div>
+                  <img src="" alt="" id="previewImg" style="display:none;" />
+                </div>
+              </div>
+
+              <!-- Title -->
+              <div class="form-group">
+                <label class="form-label" for="imgTitle">Title *</label>
+                <input
+                  type="text" id="imgTitle" class="form-input"
+                  placeholder="e.g. Cyberpunk Warrior" required
+                />
+              </div>
+
+              <!-- Category -->
+              <div class="form-group">
+                <label class="form-label" for="imgCategory">Category *</label>
+                <select id="imgCategory" class="form-input form-select" required>
+                  <!-- Populated by JS -->
+                </select>
+              </div>
+
+              <!-- Description -->
+              <div class="form-group full-width">
+                <label class="form-label" for="imgDesc">Description</label>
+                <textarea
+                  id="imgDesc" class="form-input form-textarea"
+                  placeholder="Brief description of the image (shown to visitors)..."
+                ></textarea>
+              </div>
+
+              <!-- Ad/Download Link -->
+              <div class="form-group full-width">
+                <label class="form-label" for="imgLink">
+                  🔗 Download / Ad Redirect Link *
+                </label>
+                <input
+                  type="url" id="imgLink" class="form-input"
+                  placeholder="https://your-ad-network.com/your-link-here" required
+                />
+                <p style="font-size:0.78rem; color:var(--text-muted); margin-top:6px;">
+                  🎯 Paste your monetized link here (Linkvertise, Adfly, Shorte.st, etc.). Visitors are redirected here when they click "Download".
+                </p>
+              </div>
+
+              <!-- Featured Toggle -->
+              <div class="form-group" style="display:flex; align-items:center; gap:12px; padding-top:8px;">
+                <label class="form-label" style="margin:0;" for="imgFeatured">⭐ Mark as Featured</label>
+                <input type="checkbox" id="imgFeatured" style="width:18px;height:18px;accent-color:var(--accent);cursor:pointer;" />
+              </div>
+
+              <!-- Hidden edit ID -->
+              <input type="hidden" id="editId" value="" />
+
+              <!-- Buttons -->
+              <div class="full-width" style="display:flex;gap:12px;flex-wrap:wrap;">
+                <button type="submit" class="btn-primary" id="submitBtn" style="flex:1; min-width:180px;">
+                  ➕ Add Image
+                </button>
+                <button type="button" class="btn-secondary" id="cancelEditBtn" style="display:none;">
+                  ✕ Cancel Edit
+                </button>
+              </div>
+
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ── MANAGE IMAGES ──────────────────────────────────── -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="panel-title-icon">📋</div>
+            Manage Images
+          </div>
+          <div style="display:flex; align-items:center; gap:12px;">
+            <input type="date" id="manageDateFilter" class="form-input" style="width:auto; padding:6px 12px; font-size:0.85rem;" title="Filter by date">
+            <div style="font-size:0.85rem; color:var(--text-muted)" id="manageCountLabel">0 images</div>
+          </div>
+        </div>
+        <div class="panel-body" style="padding:0; overflow-x:auto;">
+          <table class="manage-table" id="manageTable">
+            <thead>
+              <tr>
+                <th>Preview</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Ad Link</th>
+                <th>Date</th>
+                <th style="text-align:center;">Downloads</th>
+                <th style="text-align:center;">Favorites</th>
+                <th style="text-align:center;">Shares</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="manageTableBody">
+              <!-- Rows injected by JS -->
+            </tbody>
+          </table>
+          <div id="noImagesMsg" style="text-align:center;padding:40px;color:var(--text-muted);font-size:0.9rem;display:none;">
+            No images yet. Add your first image above! 👆
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CATEGORIES ─────────────────────────────────────── -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="panel-title-icon">🏷️</div>
+            Category Manager
+          </div>
+        </div>
+        <div class="panel-body">
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;">
+            Add or remove image categories. These will appear as filter buttons on your gallery.
+          </p>
+          <div class="cat-tags" id="catTagsContainer">
+            <!-- Tags injected by JS -->
+          </div>
+          <div class="cat-add-form">
+            <input
+              type="text" id="newCatInput" class="form-input"
+              placeholder="New category name (e.g. Fantasy, Cyberpunk...)"
+              style="max-width:320px;"
+            />
+            <button class="btn-primary" id="addCatBtn" style="width:auto;padding:10px 20px;">
+              + Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SITE SETTINGS ──────────────────────────────────── -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="panel-title-icon">⚙️</div>
+            Site Settings
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="add-form-grid">
+            <div class="form-group">
+              <label class="form-label" for="settingSiteName">Site Name</label>
+              <input type="text" id="settingSiteName" class="form-input" placeholder="PixelVault" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="settingTagline">Tagline</label>
+              <input type="text" id="settingTagline" class="form-input" placeholder="Premium AI & Anime Digital Downloads" />
+            </div>
+            <div class="full-width" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+              <button class="btn-primary" id="saveSettingsBtn" style="width:auto;padding:12px 28px;">
+                💾 Save Settings
+              </button>
+              <span style="font-size:0.8rem;color:var(--text-muted)">Changes apply to the visitor gallery immediately after saving.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CHANGE PASSWORD ────────────────────────────────── -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="panel-title-icon">🔑</div>
+            Change Password
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="add-form-grid">
+            <div class="form-group">
+              <label class="form-label" for="newPwd1">New Password</label>
+              <input type="password" id="newPwd1" class="form-input" placeholder="Enter new password" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newPwd2">Confirm Password</label>
+              <input type="password" id="newPwd2" class="form-input" placeholder="Confirm new password" />
+            </div>
+            <div class="full-width">
+              <button class="btn-primary" id="savePwdBtn" style="width:auto;padding:12px 28px;">
+                🔑 Update Password
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /owner-container -->
+  </div><!-- /owner-page -->
+
+  <!-- ── DELETE CONFIRM MODAL ──────────────────────────────── -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal-box">
+      <h2 class="modal-title">🗑️ Delete Image?</h2>
+      <p style="color:var(--text-secondary);font-size:0.9rem;">
+        Are you sure you want to delete "<strong id="deleteModalTitle"></strong>"?
+        This action cannot be undone.
+      </p>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="deleteCancel">Cancel</button>
+        <button class="btn-danger" id="deleteConfirm" style="padding:10px 24px;">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="owner.js"></script>
+</body>
+</html>

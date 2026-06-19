@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelVault — Premium AI & Anime Digital Downloads</title>
+  <meta name="description"
+    content="Discover and download stunning AI-generated and Anime digital artworks. Browse our premium collection and get your free image download." />
+  <meta name="keywords" content="AI art, anime art, digital download, free image, AI generated, anime wallpaper" />
+  <meta property="og:title" content="PixelVault — Premium AI & Anime Digital Downloads" />
+  <meta property="og:description"
+    content="Browse our curated collection of AI-generated and Anime artworks. Click to download for free." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖼️</text></svg>" />
+</head>
+
+<body>
+
+  <!-- Ambient Background -->
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="navbar-brand">
+      <div class="navbar-logo">🖼️</div>
+      <span class="navbar-name" id="siteName">PixelVault</span>
+    </a>
+    <div class="navbar-actions">
+      <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle Theme">☀️</button>
+      <a href="owner.html" class="navbar-owner-link" id="ownerLink">⚙️ Owner Panel</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <span>🔥 New Images Added Weekly</span>
+    </div>
+    <h1>
+      <span class="gradient-text" id="heroTitle">Atomic AI World</span><br />
+      <span>Image Downloads</span>
+    </h1>
+    <p class="hero-sub" id="heroTagline">
+      Discover stunning AI-generated and Anime artworks. Click download to get your favorite image instantly —
+      completely free.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat-item">
+        <div class="hero-stat-value" id="statTotal">0</div>
+        <div class="hero-stat-label">Total Images</div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-value" id="statAI">0</div>
+        <div class="hero-stat-label">AI Artworks</div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-value" id="statAnime">0</div>
+        <div class="hero-stat-label">Anime Arts</div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-value">100%</div>
+        <div class="hero-stat-label">Free Downloads</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Section -->
+  <section class="filter-section">
+    <div class="search-wrapper">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search images by title..." autocomplete="off" />
+    </div>
+    <div class="filter-pills" id="filterPills">
+      <button class="filter-pill active" data-cat="All" id="pill-All">✨ All</button>
+      <!-- Dynamic category pills injected by JS -->
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="gallery-section">
+    <div class="gallery-header">
+      <div class="gallery-title">Showing</div>
+      <div class="gallery-count" id="galleryCount">0 images</div>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Cards injected by visitor.js -->
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination" id="pagination" style="display: none;"></div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState">
+      <div class="empty-state-icon">🔍</div>
+      <div class="empty-state-title">No images found</div>
+      <div class="empty-state-sub">Try a different search or category filter.</div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-brand" id="footerBrand">PixelVault</div>
+    <div class="footer-sub" id="footerTagline">Premium AI & Anime Digital Downloads</div>
+    <div class="footer-copy">© 2026 PixelVault. All rights reserved. Images for personal use only.</div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox-overlay" id="lightboxOverlay">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <div class="lightbox-content">
+      <img src="" alt="" id="lightboxImage" class="lightbox-image" />
+      <div class="lightbox-info">
+        <h2 id="lightboxTitle"></h2>
+        <p id="lightboxDesc"></p>
+        <div class="lightbox-actions" style="flex-wrap: wrap; gap: 12px; align-items: center;">
+          <a href="#" id="lightboxDownload" target="_blank" rel="noopener noreferrer" class="download-btn"
+            style="width:auto; padding:12px 28px; margin: 0;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download Free
+          </a>
+          <button id="lightboxFavBtn" class="card-utility-btn fav-btn" style="height: 48px; padding: 0 20px; border-radius: 8px; font-size: 0.9rem;">
+            <span class="fav-icon" style="display: flex; align-items: center;"></span>
+            <span>Favorite</span>
+            (<span class="fav-count">0</span>)
+          </button>
+          <button id="lightboxShareBtn" class="card-utility-btn share-btn" style="height: 48px; padding: 0 20px; border-radius: 8px; font-size: 0.9rem;">
+            <span class="share-icon" style="display: flex; align-items: center;"></span>
+            <span>Share</span>
+            (<span id="lbShareCount">0</span>)
+          </button>
+          <span id="lightboxCategory" class="card-category" style="margin-left: auto;"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Modal -->
+  <div class="share-overlay" id="shareOverlay">
+    <div class="share-box glass">
+      <button class="share-close" id="shareClose" aria-label="Close">✕</button>
+      <h3 class="share-title">Share Artwork</h3>
+      <p class="share-subtitle" id="shareArtTitle"></p>
+      
+      <!-- Preview Thumbnail -->
+      <img id="sharePreview" src="" alt="Preview" class="share-preview" />
+      
+      <div class="share-options">
+        <button class="share-opt-btn twitter" id="shareTwitter">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px;"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          Twitter / X
+        </button>
+        <button class="share-opt-btn facebook" id="shareFacebook">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px;"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/></svg>
+          Facebook
+        </button>
+        <button class="share-opt-btn whatsapp" id="shareWhatsapp">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px;"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6-1.155 3.48-1.472 4.154-1.385l.263-.016c3.9-.247 7.02-3.413 7.02-7.311 0-4.04-3.288-7.328-7.328-7.328-4.04 0-7.327 3.288-7.327 7.328 0 1.862.7 3.61 1.97 4.92l-.18.318c-.378.667-.624 1.393-.73 2.152.686-.388 1.344-.887 2.158-1.068zm5.45-8.243c.277-.6.82-.6 1.097 0 .277.6.277 1.399 0 2.001-.277.6-.82.6-1.097 0-.277-.601-.277-1.4 0-2.001z"/></svg>
+          WhatsApp
+        </button>
+      </div>
+      
+      <div style="margin:20px 0 10px; text-align:left;">
+        <label class="form-label" style="font-size:0.8rem; margin-bottom:6px;">Or copy link</label>
+        <div class="share-link-row">
+          <input type="text" id="shareInputLink" class="form-input" readonly style="margin:0; font-size:0.85rem;" />
+          <button class="btn-primary" id="shareCopyBtn" style="width:auto; padding:0 20px; font-size:0.85rem; height: 44px; white-space: nowrap;">Copy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="visitor.js"></script>
+</body>
+
+</html>

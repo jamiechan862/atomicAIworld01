@@ -1,0 +1,51 @@
+{
+  "site": {
+    "name": "PixelVault",
+    "tagline": "Premium AI & Anime Digital Downloads",
+    "description": "Discover and download stunning AI-generated and Anime digital artworks. Click download to get your free image.",
+    "accentColor": "#7c3aed"
+  },
+  "categories": ["AI", "Anime"],
+  "images": [
+    {
+      "id": 1,
+      "title": "Cyberpunk Warrior",
+      "description": "A stunning AI-generated cyberpunk warrior with neon circuit tattoos and futuristic armor in a dark atmospheric world.",
+      "category": "AI",
+      "thumbnail": "images/sample_ai_1.png",
+      "downloadLink": "https://example.com/your-ad-link-1",
+      "dateAdded": "2026-06-18",
+      "featured": true
+    },
+    {
+      "id": 2,
+      "title": "Cosmic Dragon",
+      "description": "A breathtaking cosmic dragon made of stars and galaxies, swirling with nebula colors floating in deep space.",
+      "category": "AI",
+      "thumbnail": "images/sample_ai_2.png",
+      "downloadLink": "https://example.com/your-ad-link-2",
+      "dateAdded": "2026-06-18",
+      "featured": false
+    },
+    {
+      "id": 3,
+      "title": "Cherry Blossom Maiden",
+      "description": "A beautiful anime girl with silver hair surrounded by cherry blossom petals, wearing an elegant white and gold kimono.",
+      "category": "Anime",
+      "thumbnail": "images/sample_anime_1.png",
+      "downloadLink": "https://example.com/your-ad-link-3",
+      "dateAdded": "2026-06-18",
+      "featured": true
+    },
+    {
+      "id": 4,
+      "title": "Fire Protagonist",
+      "description": "An epic anime battle scene featuring a young hero with blazing fire powers in a dramatic stormy showdown.",
+      "category": "Anime",
+      "thumbnail": "images/sample_anime_2.png",
+      "downloadLink": "https://example.com/your-ad-link-4",
+      "dateAdded": "2026-06-18",
+      "featured": false
+    }
+  ]
+}
